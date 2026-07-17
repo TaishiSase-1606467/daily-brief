@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ============================================================
+  THE MORNING BRIEF テンプレート v2
+  毎日の生成手順:
+  1. {{DATE}} 等のプレースホルダを当日の内容に置換
+  2. 各セクションの <article> を必要数コピーして記事を流し込む
+  3. archive/YYYY-MM-DD.html として保存し、index.html にも同内容+アーカイブナビを反映
+  :root のデザイントークンは変更しないこと(毎日同じ見た目を保つ)
+============================================================ -->
+<title>The Morning Brief | 2026.07.17</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FCFCFA;       /* 上質紙 */
+  --ink:#16181D;         /* 墨 */
+  --ink-2:#565B66;       /* 補助 */
+  --ink-3:#8A8F99;       /* キャプション */
+  --navy:#0F2740;        /* 濃紺: 要点ブロック */
+  --brass:#8C6D2F;       /* 真鍮: アクセント(控えめに) */
+  --hair:#E4E3DE;        /* 罫線 */
+  --hair-2:#CFCEC7;
+  --serif:'Noto Serif JP',serif;
+  --sans:'Noto Sans JP',sans-serif;
+  --latin:'Inter',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.85;font-feature-settings:"palt"}
+a{color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 24px 96px}
+
+/* ── マストヘッド ── */
+.masthead{padding:56px 0 0;text-align:center}
+.edition{font-family:var(--latin);font-size:10.5px;letter-spacing:.32em;color:var(--ink-3);text-transform:uppercase}
+.masthead h1{font-family:var(--serif);font-weight:700;font-size:30px;letter-spacing:.30em;text-indent:.30em;margin:14px 0 12px}
+.dateline{font-family:var(--latin);font-size:12px;letter-spacing:.14em;color:var(--ink-2)}
+.dateline .jp{font-family:var(--sans);letter-spacing:.08em}
+.rule{border:none;border-top:1px solid var(--ink);margin:22px 0 0;position:relative}
+.rule::after{content:"";position:absolute;left:0;right:0;top:2px;border-top:1px solid var(--ink)}
+nav.archive{display:flex;justify-content:center;gap:18px;padding:12px 0;border-bottom:1px solid var(--hair);font-family:var(--latin);font-size:11px;letter-spacing:.12em;color:var(--ink-3)}
+nav.archive a{text-decoration:none;color:var(--ink-2)}
+nav.archive a:hover{color:var(--brass)}
+nav.archive a.current{color:var(--ink);border-bottom:1px solid var(--brass);padding-bottom:1px}
+
+/* ── 要点(リード) ── */
+.lead{background:var(--navy);color:#EDF0F4;margin:44px 0 0;padding:30px 34px 28px}
+.lead .eyebrow{color:#9DB1C7}
+.lead ol{list-style:none;counter-reset:n;margin-top:14px}
+.lead li{counter-increment:n;position:relative;padding:9px 0 9px 40px;font-size:14.5px;line-height:1.8}
+.lead li+li{border-top:1px solid rgba(255,255,255,.12)}
+.lead li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:11px;font-family:var(--latin);font-size:11px;letter-spacing:.08em;color:#8FA6BF}
+
+/* ── セクション共通 ── */
+.eyebrow{font-family:var(--latin);font-size:10.5px;font-weight:600;letter-spacing:.30em;text-transform:uppercase;color:var(--brass)}
+section{margin-top:64px}
+section>header{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:10px}
+section>header h2{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:.12em}
+section>header .count{font-family:var(--latin);font-size:11px;color:var(--ink-3);letter-spacing:.1em}
+.sectnote{font-size:12px;color:var(--ink-3);margin-top:10px}
+
+/* ── 記事 ── */
+article{display:grid;grid-template-columns:52px 1fr;gap:0 18px;padding:26px 0;border-bottom:1px solid var(--hair)}
+article:last-of-type{border-bottom:none}
+.no{font-family:var(--latin);font-weight:400;font-size:22px;color:var(--hair-2);line-height:1.2;padding-top:2px}
+article h3{font-family:var(--serif);font-weight:600;font-size:17.5px;line-height:1.65;letter-spacing:.01em}
+article h3 a{text-decoration:none}
+article h3 a:hover{color:var(--brass)}
+.orig{font-family:var(--latin);font-size:11.5px;color:var(--ink-3);margin-top:3px;letter-spacing:.02em}
+article p{font-size:14px;color:#3A3E47;margin-top:9px}
+.meta{margin-top:11px;font-family:var(--latin);font-size:11px;letter-spacing:.1em;color:var(--ink-3);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.src{color:var(--ink-2);text-transform:uppercase;letter-spacing:.18em}
+.meta a{color:var(--brass);text-decoration:none}
+.meta a:hover{text-decoration:underline}
+
+/* ── 株式インパクト ── */
+.impact{margin-top:12px;border-left:2px solid var(--brass);padding:2px 0 2px 16px;display:grid;gap:7px}
+.impact div{font-size:13px;color:#3A3E47;display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:baseline}
+.impact b{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.12em;color:var(--ink-2)}
+
+/* ── 憶測・噂 ── */
+section.rumors article{background:#F6F5F1;border:none;border-bottom:1px solid var(--hair-2);padding:26px 22px;grid-template-columns:1fr}
+section.rumors .tag{display:inline-block;font-family:var(--latin);font-size:9.5px;font-weight:600;letter-spacing:.22em;color:#96591F;border:1px solid #D9BC93;padding:2px 9px;margin-bottom:9px}
+
+footer{margin-top:80px;border-top:1px solid var(--ink);padding-top:14px;font-family:var(--latin);font-size:10.5px;letter-spacing:.12em;color:var(--ink-3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+@media(max-width:520px){
+  .masthead h1{font-size:23px}
+  article{grid-template-columns:38px 1fr;gap:0 12px}
+  .no{font-size:17px}
+  .lead{padding:24px 22px;margin-left:-24px;margin-right:-24px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="edition">Daily Curated Intelligence — Private Edition</div>
+  <h1>朝刊ブリーフ</h1>
+  <div class="dateline">2026.07.17 <span class="jp">金曜日</span> · 06:00 JST · NO. 001</div>
+  <hr class="rule">
+</header>
+<nav class="archive">
+  <a class="current" href="archive/2026-07-17.html">07.17</a>
+</nav>
+
+<div class="lead">
+  <div class="eyebrow">Executive Summary</div>
+  <ol>
+    <li>本日7/17は「AIの山場」。Googleの新モデル一般公開が観測され、上海では習近平氏出席の世界AI大会が開幕する。</li>
+    <li>TSMCが純利益77%増の過去最高決算、設備投資も上方修正。一方、東京市場の半導体株は過熱警戒で急落が続く。</li>
+    <li>米PPI下振れで利上げ観測が後退しダウ続伸。日経平均は前日1900円超安、夜間先物も軟調で本日も波乱含み。</li>
+  </ol>
+</div>
+
+<section>
+  <header><div><div class="eyebrow">Top Stories</div><h2>今朝の主要ニュース</h2></div><span class="count">10 STORIES</span></header>
+  <!-- 重要度順。no は 01 から連番 -->
+  <article>
+    <div class="no">01</div>
+    <div>
+      <h3><a href="https://techstartups.com/2026/07/16/top-tech-news-today-july-15-2026/" target="_blank" rel="noopener">TSMC、純利益77%増で過去最高 設備投資を600〜640億ドルへ上方修正</a></h3>
+      <div class="orig">TSMC posts record Q2 as AI chip demand soars</div><p>4〜6月期の純利益は約220億ドル(前年比+77%)、売上高402億ドル(+34%)でともに過去最高。AIデータセンター向け先端プロセスとパッケージング需要が牽引した。2026年の設備投資を600〜640億ドルへ引き上げ、アリゾナに追加1000億ドル(米国投資は累計2650億ドル規模)を投じる方針。</p>
+      <div class="meta"><span class="src">Tech / TSMC</span><a href="https://techstartups.com/2026/07/16/top-tech-news-today-july-15-2026/" target="_blank" rel="noopener">Read →</a></div>
+    </div>
+  </article>
+  <article>
+    <div class="no">02</div>
+    <div>
+      <h3><a href="https://www.nikkei.com/markets/stocks/" target="_blank" rel="noopener">日経平均1915円安 半導体株が急失速、半導体株指数は8%安</a></h3>
+      <p>16日の東京市場はAI・半導体関連が主導して大幅安。TSMCなどの好決算が出るなかでも過熱感と荒い値動きを嫌気した売りが優勢で、半導体指数は高値から2割超の調整に。夜間先物は一時1260円安の6万7600円まで下落しており、本日も波乱含み。</p>
+      <div class="meta"><span class="src">Nikkei</span><a href="https://www.nikkei.com/markets/stocks/" target="_blank" rel="noopener">Read →</a></div>
+    </div>
+  </article>
+  <article>
+    <div class="no">03</div>
+    <div>
+      <h3><a href="https://aitoolsrecap.com/Blog/AINewsJuly2026.aspx" target="_blank" rel="noopener">本日、Google「Gemini 3.5 Pro」一般公開の観測 上海では世界AI大会が開幕</a></h3>
+      <div class="orig">Gemini 3.5 Pro targets July 17 GA; Shanghai WAIC opens</div><p>リーク計画によれば200万トークンのコンテキストと推論モード「Deep Think」を備える新モデルが本日一般公開の見込み。同日、上海の世界人工知能大会(WAIC)には習近平国家主席が初の本人出席とされ、米中のAIイベントが同日に重なる。</p>
+      <div class="meta"><span class="src">Web / 複数報道</span><a href="https://aitoolsrecap.com/Blog/AINewsJuly2026.aspx" target="_blank" rel="noopener">Read →</a></div>
+    </div>
+  </article>
+  <article>
+    <div class="no">04</div>
+    <div>
+      <h3><a href="https://www.nikkei.com/markets/" target="_blank" rel="noopener">米PPIが予想下振れ、利上げ観測後退でダウ続伸 アップルは最高値圏</a></h3>
+      <p>6月の米卸売物価指数(PPI)は前月比0.3%低下と市場予想を下回り、FRBの早期利上げ観測が一段と後退。15日のダウ平均は150ドル高の5万2658ドルで続伸した。米ハイテクの底堅さと東京市場の半導体株急落のコントラストが鮮明。</p>
+      <div class="meta"><span class="src">Nikkei</span><a href="https://www.nikkei.com/markets/" target="_blank" rel="noopener">Read →</a></div>
+    </div>
+  </article>
+  <article>
+    <div class="no">05</div>
+    <div>
+      <h3><a href="https://www.buildfastwithai.com/blogs/ai-news-today-july-14-2026" target="_blank" rel="noopener">OpenAI、米政府に5%(約426億ドル)の出資受け入れを提案と報道</a></h3>
+      <div class="orig">OpenAI offers Washington a $42.6B stake</div><p>IPOを控えるOpenAIが、米政府に自社株式5%相当の取得を提案したと報じられた。実現すれば政府とフロンティアAI企業の関係が資本レベルに踏み込む前例のない形となり、AIの「国家戦略資産」化がさらに進む。</p>
+      <div class="meta"><span class="src">Web / 報道</span><a href="https://www.buildfastwithai.com/blogs/ai-news-today-july-14-2026" target="_blank" rel="noopener">Read →</a></div>
+    </div>
+  </article>
+  <article>
+    <div class="no">06</div>
+    <div>
+      <h3><a href="https://www.nikkei.com/article/DGXZQOGN22B5E0S6A620C2000000/" target="_blank" rel="noopener">SpaceX株が一時公開価格割れ ピークから時価総額200兆円消失</a></h3>
+      <p>6月に上場したSpaceX株が乱高下し、一時公開価格を下回った。ピーク比の時価総額消失は約200兆円規模。一方、米大手銀行はこのボラティリティを追い風に取引収益が急増し、利益4割増の「特需」決算となった。</p>
+      <div class="meta"><span class="src">Nikkei</span><a href="https://www.nikkei.com/article/DGXZQOGN22B5E0S6A620C2000000/" target="_blank" rel="noopener">Read →</a></div>
+    </div>
+  </article>
+  <article>
+    <div class="no">07</div>
+    <div>
+      <h3><a href="https://www.buildfastwithai.com/blogs/ai-news-today-july-12-2026" target="_blank" rel="noopener">Apple、OpenAIを営業秘密侵害で提訴 400人超の引き抜きを問題視</a></h3>
+      <div class="orig">Apple sues OpenAI over trade secrets</div><p>Appleが北カリフォルニア連邦地裁に提訴。シリコン・オンデバイスAIチームからの400人超の採用を「組織的な機密抽出」と主張する。OpenAIのIPO準備の直前というタイミングで、Big Tech間の協調フェーズの終焉を象徴する動き。</p>
+      <div class="meta"><span class="src">Web / 報道</span><a href="https://www.buildfastwithai.com/blogs/ai-news-today-july-12-2026" target="_blank" rel="noopener">Read →</a></div>
+    </div>
+  </article>
+  <article>
+    <div class="no">08</div>
+    <div>
+      <h3><a href="https://www.nikkei.com/" target="_blank" rel="noopener">シャープ、鴻海傘下10年の転機 亀山第2工場の売却が不成立</a></h3>
+      <p>亀山第2工場の売却交渉が成立せず、鴻海との関係の変化が浮き彫りに。日の丸電機の構造転換の難しさを示す事例として日経が特集している。</p>
+      <div class="meta"><span class="src">Nikkei</span><a href="https://www.nikkei.com/" target="_blank" rel="noopener">Read →</a></div>
+    </div>
+  </article>
+  <article>
+    <div class="no">09</div>
+    <div>
+      <h3><a href="https://techstartups.com/2026/07/16/top-tech-news-today-july-15-2026/" target="_blank" rel="noopener">Google、Androidをライバルアプリストアに開放へ</a></h3>
+      <div class="orig">Google opening Android to rival app stores</div><p>規制圧力を受け、Androidでサードパーティのアプリストアへの開放を進める方針。アプリ経済圏の手数料モデルに中期的な影響が及ぶ可能性がある。</p>
+      <div class="meta"><span class="src">Tech</span><a href="https://techstartups.com/2026/07/16/top-tech-news-today-july-15-2026/" target="_blank" rel="noopener">Read →</a></div>
+    </div>
+  </article>
+  <article>
+    <div class="no">10</div>
+    <div>
+      <h3><a href="https://www.fierce-network.com/wireless/what-fierce-network-watching-mwc-2026-ai-5g-and-network-transformation" target="_blank" rel="noopener">通信業界はAIレイテンシーが次の主戦場に AIネイティブ網への移行が加速</a></h3>
+      <div class="orig">Latency matters for AI-native networks</div><p>AIアプリの普及で、通信事業者・ハイパースケーラー・データセンター事業者にとって遅延要件への備えが重要テーマに。ファイバー優位論、AI-RAN、5Gマネタイズの議論が続いている。</p>
+      <div class="meta"><span class="src">Fierce Network</span><a href="https://www.fierce-network.com/wireless/what-fierce-network-watching-mwc-2026-ai-5g-and-network-transformation" target="_blank" rel="noopener">Read →</a></div>
+    </div>
+  </article>
+</section>
+
+<section class="stocks">
+  <header><div><div class="eyebrow">Market Impact</div><h2>株式インパクト</h2></div></header>
+  <p class="sectnote">※ 投資助言ではありません。情報整理としての視点です。</p>
+  <article>
+    <div class="no">—</div>
+    <div>
+      <h3>半導体株の需給悪化 vs ファンダメンタルズの強さ</h3>
+      <p>日経半導体株指数は16日に8%安、高値から2割超の調整。一方TSMCは最高益と設備投資上方修正で、AI需要そのものは崩れていない。</p>
+      <div class="impact">
+        <div><b>日本株</b><span>東エレク・アドテスト等の装置株は短期は売り圧継続を警戒。中期はTSMCの増強投資が追い風</span></div>
+        <div><b>米国株</b><span>メモリ株安の波及に注意。ただしファウンドリ・製造装置は決算の裏付けあり</span></div>
+      </div>
+      <div class="meta"><span class="src">Nikkei</span><a href="https://www.nikkei.com/markets/stocks/" target="_blank" rel="noopener">Read →</a></div>
+    </div>
+  </article>
+  <article>
+    <div class="no">—</div>
+    <div>
+      <h3>米PPI下振れ → 利上げ観測の後退</h3>
+      <p>インフレ再燃懸念がいったん和らぎ、米長期金利の上昇圧力が低下。グロース株には追い風の環境。</p>
+      <div class="impact">
+        <div><b>日本株</b><span>日米金利差の縮小方向なら円高圧力。輸出株(自動車等)には逆風になりうる</span></div>
+        <div><b>米国株</b><span>ハイテク・グロースに支援材料(アップルは最高値圏)</span></div>
+      </div>
+      <div class="meta"><span class="src">Nikkei</span><a href="https://www.nikkei.com/markets/" target="_blank" rel="noopener">Read →</a></div>
+    </div>
+  </article>
+  <article>
+    <div class="no">—</div>
+    <div>
+      <h3>SpaceX株の乱高下と米銀「特需」決算</h3>
+      <p>SpaceX株の急落で宇宙・直近IPO銘柄のセンチメントが悪化する一方、ボラティリティ上昇で米大手銀のトレーディング収益は急増。</p>
+      <div class="impact">
+        <div><b>日本株</b><span>宇宙関連(ispace等)や証券株のセンチメントに波及の可能性</span></div>
+        <div><b>米国株</b><span>宇宙関連・新規IPO銘柄は逆風。大手金融は好決算モメンタム</span></div>
+      </div>
+      <div class="meta"><span class="src">Nikkei</span><a href="https://www.nikkei.com/article/DGXZQOGN22B5E0S6A620C2000000/" target="_blank" rel="noopener">Read →</a></div>
+    </div>
+  </article>
+</section>
+
+<section class="rumors">
+  <header><div><div class="eyebrow">Unconfirmed</div><h2>憶測・観測</h2></div></header>
+  <p class="sectnote">確定情報ではありません。リーク・アナリスト観測・SNS上の噂を含みます。</p>
+  <article>
+    <div>
+      <span class="tag">UNCONFIRMED</span>
+      <h3>Gemini 3.5 Pro「本日公開」はリーク計画ベース</h3>
+      <p>7/17一般公開・2Mトークン・Deep Think等のスペックはリークされたローンチ計画が出所で、Google公式発表はまだ。公開されれば今夏最大のモデルリリースとなる。</p>
+      <div class="meta"><span class="src">Leak / 報道</span><a href="https://aitoolsrecap.com/Blog/AINewsJuly2026.aspx" target="_blank" rel="noopener">Source →</a></div>
+    </div>
+  </article>
+  <article>
+    <div>
+      <span class="tag">UNCONFIRMED</span>
+      <h3>OpenAIがスマートスピーカーを開発中との報道</h3>
+      <p>より自然な音声対話を狙うスピーカー型デバイスを開発中とされる(Axios発)。実現すればEcho/Nest/HomePodと直接競合。ハードは供給網・流通の壁が高く実現性は未知数。</p>
+      <div class="meta"><span class="src">Axios / 未確認</span><a href="https://techstartups.com/2026/07/15/top-tech-news-today-july-15-2026-apple-asml-ibm-anthropic-meta-nvidia-openai-stripe-paypal-more/" target="_blank" rel="noopener">Source →</a></div>
+    </div>
+  </article>
+  <article>
+    <div>
+      <span class="tag">UNCONFIRMED</span>
+      <h3>中国、先端AIモデルの海外アクセス制限を検討との観測</h3>
+      <p>米輸出規制への対称的な動きとして検討中と報じられる。実行されればDeepSeek・Qwen等のオープンウェイト戦略が転換し、世界のAI開発コミュニティに大きな影響。</p>
+      <div class="meta"><span class="src">観測報道</span><a href="https://aitoolsrecap.com/Blog/AINewsJuly2026.aspx" target="_blank" rel="noopener">Source →</a></div>
+    </div>
+  </article>
+</section>
+
+<section>
+  <header><div><div class="eyebrow">Nikkei Automotive</div><h2>日経オートモーティブ</h2></div></header>
+  <p class="sectnote">公開部分(見出し・リード)のみ。本文は購読アカウントでどうぞ。</p>
+  <article>
+    <div class="no">·</div>
+    <div>
+      <h3><a href="https://xtech.nikkei.com/media/AT/" target="_blank" rel="noopener">トヨタ、次世代EVを中止 「LF-ZC」後継車は決定</a></h3>
+      <p>最新8月号の巻頭で、次世代EV計画の見直しと後継車決定の経緯を報じる。</p>
+      <div class="meta"><a href="https://xtech.nikkei.com/media/AT/" target="_blank" rel="noopener">日経クロステックで読む →</a></div>
+    </div>
+  </article>
+  <article>
+    <div class="no">·</div>
+    <div>
+      <h3><a href="https://xtech.nikkei.com/media/AT/" target="_blank" rel="noopener">チューリング、軽量AIモデルを車載へ スバルとE2E自動運転を共同研究</a></h3>
+      <p>国産自動運転スタートアップとスバルの協業。E2E型自動運転の国内動向として注目。</p>
+      <div class="meta"><a href="https://xtech.nikkei.com/media/AT/" target="_blank" rel="noopener">日経クロステックで読む →</a></div>
+    </div>
+  </article>
+  <article>
+    <div class="no">·</div>
+    <div>
+      <h3><a href="https://xtech.nikkei.com/media/AT/" target="_blank" rel="noopener">ホンダEV開発中止、部品19社に影響 「全量受注で補償請求」</a></h3>
+      <p>EV戦略転換のサプライチェーンへの波及。部品各社の補償請求の動きを取材。</p>
+      <div class="meta"><a href="https://xtech.nikkei.com/media/AT/" target="_blank" rel="noopener">日経クロステックで読む →</a></div>
+    </div>
+  </article>
+  <article>
+    <div class="no">·</div>
+    <div>
+      <h3><a href="https://xtech.nikkei.com/media/AT/" target="_blank" rel="noopener">NVIDIA経済圏、E2Eで広がるか 中国勢はSoC内製で依存解消へ</a></h3>
+      <p>車載AI計算基盤の勢力図。中国メーカーのSoC内製化トレンドとNVIDIA依存の行方。</p>
+      <div class="meta"><a href="https://xtech.nikkei.com/media/AT/" target="_blank" rel="noopener">日経クロステックで読む →</a></div>
+    </div>
+  </article>
+</section>
+
+<footer>
+  <span>GENERATED 2026.07.17 06:00 JST BY CLAUDE</span>
+  <span>X · NIKKEI · NIKKEI AUTOMOTIVE · TECHCRUNCH · THE VERGE · FIERCE NETWORK</span>
+</footer>
+
+</div>
+</body>
+</html>
